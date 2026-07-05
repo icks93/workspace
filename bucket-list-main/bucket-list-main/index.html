@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 버킷 리스트</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="min-h-screen py-10">
+    <div class="container mx-auto px-4 max-w-2xl">
+        <!-- 헤더 -->
+        <header class="text-center mb-10">
+            <div class="text-5xl mb-3">🎯</div>
+            <h1 class="text-4xl font-extrabold gradient-text mb-2">나의 버킷 리스트</h1>
+            <p class="text-indigo-400 font-medium">인생에서 꼭 이루고 싶은 것들을 기록하세요</p>
+        </header>
+
+        <!-- 통계 -->
+        <div class="panel-card p-5 mb-5">
+            <div class="grid grid-cols-4 gap-3 text-center">
+                <div class="stat-cell bg-indigo-50">
+                    <p class="text-2xl font-extrabold text-indigo-600" id="totalCount">0</p>
+                    <p class="text-indigo-400 text-xs font-semibold mt-0.5">전체</p>
+                </div>
+                <div class="stat-cell bg-green-50">
+                    <p class="text-2xl font-extrabold text-green-600" id="completedCount">0</p>
+                    <p class="text-green-400 text-xs font-semibold mt-0.5">완료</p>
+                </div>
+                <div class="stat-cell bg-orange-50">
+                    <p class="text-2xl font-extrabold text-orange-500" id="progressCount">0</p>
+                    <p class="text-orange-400 text-xs font-semibold mt-0.5">진행중</p>
+                </div>
+                <div class="stat-cell bg-purple-50">
+                    <p class="text-2xl font-extrabold text-purple-600" id="completionRate">0%</p>
+                    <p class="text-purple-400 text-xs font-semibold mt-0.5">달성률</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 입력 폼 -->
+        <div class="panel-card p-5 mb-5">
+            <form id="bucketForm" class="flex gap-3">
+                <input
+                    type="text"
+                    id="bucketInput"
+                    placeholder="새로운 버킷 리스트를 입력하세요..."
+                    class="bucket-input flex-1"
+                    required
+                >
+                <button type="submit" class="btn-add">추가</button>
+            </form>
+        </div>
+
+        <!-- 필터 -->
+        <div class="panel-card p-4 mb-6">
+            <div class="flex gap-2 justify-center">
+                <button class="filter-btn active" data-filter="all">전체</button>
+                <button class="filter-btn" data-filter="active">진행중</button>
+                <button class="filter-btn" data-filter="completed">완료</button>
+            </div>
+        </div>
+
+        <!-- 버킷 리스트 목록 -->
+        <div id="bucketListContainer" class="space-y-3">
+            <!-- 동적으로 생성됨 -->
+        </div>
+
+        <!-- 빈 상태 메시지 -->
+        <div id="emptyState" class="text-center py-16 hidden">
+            <div class="text-5xl mb-4">✨</div>
+            <p class="text-indigo-300 text-lg font-medium">아직 버킷 리스트가 없습니다.</p>
+            <p class="text-indigo-200 text-sm mt-1">위에서 새로운 목표를 추가해보세요!</p>
+        </div>
+    </div>
+
+    <!-- 수정 모달 -->
+    <div id="editModal" class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z-50 px-4">
+        <div class="max-w-md w-full p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">버킷 리스트 수정</h3>
+            <form id="editForm">
+                <input
+                    type="text"
+                    id="editInput"
+                    class="bucket-input mb-4"
+                    required
+                >
+                <div class="flex gap-2 justify-end">
+                    <button
+                        type="button"
+                        id="cancelEdit"
+                        class="px-4 py-2 bg-gray-100 text-gray-600 rounded-lg hover:bg-gray-200 transition-colors font-medium text-sm"
+                    >
+                        취소
+                    </button>
+                    <button
+                        type="submit"
+                        class="btn-add text-sm px-4 py-2"
+                    >
+                        저장
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

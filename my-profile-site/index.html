@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>익스 | Developer & Manager</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          brand: {
+            50: '#fef2f2',
+            100: '#fee2e2',
+            400: '#f87171',
+            500: '#ef4444',
+            600: '#dc2626',
+            700: '#b91c1c',
+          },
+          ink: {
+            900: '#0a0a0a',
+            800: '#131313',
+            700: '#1c1c1c',
+          },
+        },
+      },
+    },
+  };
+</script>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-white text-slate-800 dark:bg-ink-900 dark:text-white transition-colors duration-300">
+
+  <!-- Header / Nav -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-ink-900/80 backdrop-blur-md border-b border-slate-200 dark:border-white/10">
+    <nav class="max-w-5xl mx-auto flex items-center justify-between px-6 py-4">
+      <a href="#home" class="text-lg font-black tracking-tight uppercase">익<span class="text-brand-500">스</span></a>
+
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <li><a href="#about" class="nav-link hover:text-brand-500 transition-colors">About</a></li>
+        <li><a href="#skills" class="nav-link hover:text-brand-500 transition-colors">Skills</a></li>
+        <li><a href="#projects" class="nav-link hover:text-brand-500 transition-colors">Projects</a></li>
+        <li><a href="#contact" class="nav-link hover:text-brand-500 transition-colors">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-3">
+        <button id="theme-toggle" aria-label="다크모드 토글" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/10 transition-colors">
+          <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+          <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+        </button>
+
+        <button id="menu-toggle" aria-label="메뉴 열기" class="md:hidden p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/10 transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile menu -->
+    <ul id="mobile-menu" class="hidden md:hidden flex-col gap-1 px-6 pb-4 text-sm font-medium">
+      <li><a href="#about" class="mobile-nav-link block py-2 hover:text-brand-500">About</a></li>
+      <li><a href="#skills" class="mobile-nav-link block py-2 hover:text-brand-500">Skills</a></li>
+      <li><a href="#projects" class="mobile-nav-link block py-2 hover:text-brand-500">Projects</a></li>
+      <li><a href="#contact" class="mobile-nav-link block py-2 hover:text-brand-500">Contact</a></li>
+    </ul>
+  </header>
+
+  <main class="pt-20">
+
+    <!-- Hero -->
+    <section id="home" class="max-w-5xl mx-auto px-6 py-20 md:py-32 flex flex-col md:flex-row items-center gap-12">
+      <div class="fade-in flex-1 text-center md:text-left">
+        <p class="text-brand-500 font-bold tracking-widest text-xs uppercase mb-4">Hello <span class="inline-block">👋</span></p>
+        <h1 class="text-5xl md:text-7xl tracking-tight mb-4 leading-[1.05]">
+          <span class="font-light">저는</span> <span class="font-black">익스</span><span class="font-light">입니다</span>
+        </h1>
+        <h2 class="text-lg md:text-xl font-semibold text-slate-500 dark:text-white/50 uppercase tracking-widest mb-6">
+          Developer <span class="text-brand-500">&times;</span> Manager
+        </h2>
+        <p class="text-slate-600 dark:text-white/60 leading-relaxed mb-8 max-w-xl">
+          늘 한 걸음 더 발전하고 싶어 계획을 세우고 실행하는 것을 좋아합니다.
+          동시에 걱정도 많은 편이라, 그만큼 꼼꼼하게 챙기고 준비하는 사람입니다.
+          개발과 관리를 함께 고민하며 더 나은 결과를 만들어가고 있습니다.
+        </p>
+        <div class="flex items-center justify-center md:justify-start gap-4">
+          <a href="#projects" class="px-6 py-3 rounded-full bg-brand-600 text-white font-semibold hover:bg-brand-700 transition-colors shadow-lg shadow-brand-600/30">프로젝트 보기</a>
+          <a href="#contact" class="px-6 py-3 rounded-full border border-slate-300 dark:border-white/20 font-semibold hover:bg-slate-100 dark:hover:bg-white/10 transition-colors">연락하기</a>
+        </div>
+      </div>
+
+      <div class="fade-in flex-shrink-0">
+        <div class="corner-card w-56 h-56 md:w-72 md:h-72 rounded-3xl bg-ink-800 dark:bg-ink-800 border border-white/10 flex items-center justify-center relative overflow-hidden">
+          <span class="corner-tag corner-tl">익스</span>
+          <span class="corner-tag corner-tr">＋</span>
+          <div class="w-28 h-28 md:w-36 md:h-36 rounded-full bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white text-4xl md:text-5xl font-black shadow-2xl shadow-brand-600/40">
+            IX
+          </div>
+          <span class="corner-tag corner-bl">&copy;2026</span>
+          <span class="corner-tag corner-br">★</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="max-w-5xl mx-auto px-6 py-20 border-t border-slate-200 dark:border-white/10">
+      <div class="fade-in">
+        <p class="text-xs font-bold text-brand-500 uppercase tracking-widest mb-2">About Me</p>
+        <h3 class="text-3xl md:text-4xl font-black mb-8 tracking-tight">저를 소개합니다</h3>
+        <div class="grid sm:grid-cols-3 gap-6">
+          <div class="corner-card p-6 rounded-2xl bg-slate-50 dark:bg-ink-800 border border-transparent dark:border-white/10 relative">
+            <span class="corner-tag corner-tr">01</span>
+            <p class="text-2xl mb-3">🌱</p>
+            <p class="font-bold mb-1">발전하고 싶은</p>
+            <p class="text-sm text-slate-500 dark:text-white/50">더 나은 방향으로 꾸준히 성장하려 합니다.</p>
+          </div>
+          <div class="corner-card p-6 rounded-2xl bg-slate-50 dark:bg-ink-800 border border-transparent dark:border-white/10 relative">
+            <span class="corner-tag corner-tr">02</span>
+            <p class="text-2xl mb-3">🗓️</p>
+            <p class="font-bold mb-1">계획이 많은</p>
+            <p class="text-sm text-slate-500 dark:text-white/50">체계적으로 준비하고 실행하는 것을 좋아합니다.</p>
+          </div>
+          <div class="corner-card p-6 rounded-2xl bg-slate-50 dark:bg-ink-800 border border-transparent dark:border-white/10 relative">
+            <span class="corner-tag corner-tr">03</span>
+            <p class="text-2xl mb-3">💭</p>
+            <p class="font-bold mb-1">걱정도 많은</p>
+            <p class="text-sm text-slate-500 dark:text-white/50">그만큼 꼼꼼하게 챙기고 대비합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="max-w-5xl mx-auto px-6 py-20 border-t border-slate-200 dark:border-white/10">
+      <div class="fade-in">
+        <p class="text-xs font-bold text-brand-500 uppercase tracking-widest mb-2">Skills</p>
+        <h3 class="text-3xl md:text-4xl font-black mb-8 tracking-tight">기술 스택</h3>
+        <!-- TODO: 실제로 사용하는 기술 스택으로 자유롭게 교체하세요 -->
+        <div class="flex flex-wrap gap-3">
+          <span class="skill-badge">HTML</span>
+          <span class="skill-badge">CSS</span>
+          <span class="skill-badge">JavaScript</span>
+          <span class="skill-badge">Tailwind CSS</span>
+          <span class="skill-badge">Git</span>
+          <span class="skill-badge">Figma</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="max-w-5xl mx-auto px-6 py-20 border-t border-slate-200 dark:border-white/10">
+      <div class="fade-in">
+        <p class="text-xs font-bold text-brand-500 uppercase tracking-widest mb-2">Projects</p>
+        <h3 class="text-3xl md:text-4xl font-black mb-8 tracking-tight">포트폴리오</h3>
+        <!-- TODO: 아래 3개 카드를 실제 프로젝트 정보로 교체하세요 (제목/설명/기술 태그/링크) -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="project-card corner-card relative">
+            <span class="corner-tag corner-tl">＋</span>
+            <span class="corner-tag corner-tr">&copy;2026</span>
+            <div class="h-32 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 mb-4 mt-6"></div>
+            <h4 class="font-bold mb-2">프로젝트 제목 1</h4>
+            <p class="text-sm text-slate-500 dark:text-white/50 mb-4">프로젝트에 대한 한 줄 설명을 여기에 작성하세요.</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span>
+            </div>
+            <a href="#" class="text-sm font-semibold text-brand-500 hover:underline">자세히 보기 →</a>
+          </article>
+          <article class="project-card corner-card relative">
+            <span class="corner-tag corner-tl">＋</span>
+            <span class="corner-tag corner-tr">&copy;2026</span>
+            <div class="h-32 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 mb-4 mt-6"></div>
+            <h4 class="font-bold mb-2">프로젝트 제목 2</h4>
+            <p class="text-sm text-slate-500 dark:text-white/50 mb-4">프로젝트에 대한 한 줄 설명을 여기에 작성하세요.</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="tag">React</span><span class="tag">Tailwind</span>
+            </div>
+            <a href="#" class="text-sm font-semibold text-brand-500 hover:underline">자세히 보기 →</a>
+          </article>
+          <article class="project-card corner-card relative">
+            <span class="corner-tag corner-tl">＋</span>
+            <span class="corner-tag corner-tr">&copy;2026</span>
+            <div class="h-32 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 mb-4 mt-6"></div>
+            <h4 class="font-bold mb-2">프로젝트 제목 3</h4>
+            <p class="text-sm text-slate-500 dark:text-white/50 mb-4">프로젝트에 대한 한 줄 설명을 여기에 작성하세요.</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="tag">Node.js</span><span class="tag">API</span>
+            </div>
+            <a href="#" class="text-sm font-semibold text-brand-500 hover:underline">자세히 보기 →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="max-w-5xl mx-auto px-6 py-20 border-t border-slate-200 dark:border-white/10">
+      <div class="fade-in text-center">
+        <p class="text-xs font-bold text-brand-500 uppercase tracking-widest mb-2">Contact</p>
+        <h3 class="text-3xl md:text-4xl font-black mb-4 tracking-tight">함께 이야기 나눠요</h3>
+        <p class="text-slate-500 dark:text-white/50 mb-8">새로운 기회나 협업 제안은 언제나 환영합니다.</p>
+        <!-- TODO: 실제 이메일/GitHub 링크로 교체하세요 -->
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="mailto:your-email@example.com" class="contact-btn">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+            your-email@example.com
+          </a>
+          <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" class="contact-btn">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.93.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 015.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.67.8.56A10.51 10.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            github.com/yourusername
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-white/10 py-8 text-center text-sm text-slate-400 dark:text-white/30">
+    &copy; <span id="year"></span> 익스. All rights reserved.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
